@@ -1,0 +1,64 @@
+plugins { id 'com.android.application' }
+
+// Firma de release: android/signing/keystore.properties (no se versiona). Si no existe se usa la firma de depuración.
+def ksProps = new Properties()
+def ksFile = rootProject.file('signing/keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+
+android {
+    namespace 'com.wifishare.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.wifishare.app'
+        minSdk 21          // Android 5.0 Lollipop
+        targetSdk 34       // Android 14
+        versionCode 1
+        versionName '1.0.0'
+        vectorDrawables.useSupportLibrary = false
+    }
+
+    // El motor de transferencia compartido (Java puro) se compila dentro de la app:
+    // así Lint verifica también su compatibilidad con API 21.
+    sourceSets { main { java.srcDirs += ['../core/src/main/java'] } }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ksProps['storeFile'])
+                storePassword ksProps['storePassword']
+                keyAlias ksProps['keyAlias']
+                keyPassword ksProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig ksFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+        error 'NewApi', 'InlinedApi'
+        disable 'ExpiredTargetSdkVersion', 'OldTargetApi', 'GradleDependency', 'SetTextI18n', 'HardcodedText', 'UnusedResources'
+    }
+
+    packagingOptions { resources { excludes += ['META-INF/*.version', 'META-INF/*.kotlin_module'] } }
+}
+
+dependencies {
+    // Lector de QR (sin AndroidX). zxing core 3.3.0 es la última versión compatible con Android 5–6.
+    implementation('com.journeyapps:zxing-android-embedded:4.3.0') { transitive = false }
+    implementation 'com.google.zxing:core:3.3.0'
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primer plano del icono adaptable (mismo dibujo que branding/logo.svg, escalado a la zona segura). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp"
+    android:viewportWidth="512" android:viewportHeight="512">
+    <group android:scaleX="0.62" android:scaleY="0.62" android:pivotX="256" android:pivotY="270">
+        <path android:pathData="M118,236 A196,196 0 0,1 394,236 M168,290 A126,126 0 0,1 344,290" android:strokeColor="#FFFFFF"
+            android:strokeWidth="34" android:strokeLineCap="round" android:fillColor="#00000000" />
+        <path android:pathData="M226,352 A30,30 0 1,0 286,352 A30,30 0 1,0 226,352 Z" android:fillColor="#FFFFFF" />
+        <path android:pathData="M330,404 L392,404 L392,342 M392,404 L322,334" android:strokeColor="#E6FFFFFF" android:strokeWidth="22"
+            android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    </group>
+</vector>

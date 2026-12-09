@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Red local -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Servicio en primer plano para recibir y enviar con la pantalla apagada -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Lectura de QR -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+    <!-- Almacenamiento: guardar recibidos en Descargas/WiFiShare y compartir la galería -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <!-- Hotspot local (API 26–32 lo exige el sistema; en 33+ se usa NEARBY_WIFI_DEVICES) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="33" />
+
+    <supports-screens android:smallScreens="true" android:normalScreens="true" android:largeScreens="true"
+        android:xlargeScreens="true" android:anyDensity="true" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.WiFiShare"
+        android:largeHeap="false"
+        android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        tools:targetApi="29">
+
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- "Compartir con WiFi Share" desde cualquier app -->
+        <activity android:name=".SendActivity" android:exported="true" android:label="@string/share_label"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- Enlaces wifishare://pair (QR leídos con otra app de cámara) -->
+        <activity android:name=".ConnectActivity" android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="wifishare" android:host="pair" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ReceiveActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".HotspotActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".TransfersActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".LibraryActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".ImageViewerActivity" android:theme="@style/Theme.WiFiShare.Fullscreen"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".VideoPlayerActivity" android:theme="@style/Theme.WiFiShare.Fullscreen"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+        <activity android:name=".ReceivedActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".SettingsActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".PromptActivity" android:theme="@style/Theme.WiFiShare.Dialog" android:excludeFromRecents="true"
+            android:launchMode="singleTop" android:taskAffinity="" />
+        <activity android:name="com.journeyapps.barcodescanner.CaptureActivity" android:screenOrientation="fullSensor"
+            tools:replace="android:screenOrientation,android:theme" android:stateNotNeeded="true" android:theme="@style/Theme.WiFiShare.Fullscreen" />
+
+        <service android:name=".NodeService" android:exported="false" android:foregroundServiceType="connectedDevice"
+            tools:targetApi="29" />
+        <receiver android:name=".ActionReceiver" android:exported="false" />
+
+        <provider android:name=".FileShareProvider" android:authorities="com.wifishare.app.files"
+            android:exported="false" android:grantUriPermissions="true" />
+    </application>
+</manifest>

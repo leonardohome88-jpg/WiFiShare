@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WiFi Share</string>
+    <string name="share_label">Enviar con WiFi Share</string>
+    <string name="slogan">Comparte sin límites, sin cables y sin Internet.</string>
+</resources>

@@ -16,3 +16,6 @@ dist/*.zip
 # Firmas
 *.jks
 *.keystore
+android/signing/
+# Salida de publicación de Windows
+build/
