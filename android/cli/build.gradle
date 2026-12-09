@@ -1,0 +1,6 @@
+// Herramienta de línea de comandos: nodo WiFi Share sin interfaz, usada en las pruebas de interoperabilidad.
+plugins { id 'application' }
+java { sourceCompatibility = JavaVersion.VERSION_1_8; targetCompatibility = JavaVersion.VERSION_1_8 }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs << '-Xlint:-options' }
+dependencies { implementation project(':core') }
+application { mainClass = 'com.wifishare.cli.Main'; applicationName = 'wifishare-cli' }

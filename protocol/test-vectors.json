@@ -1,0 +1,23 @@
+{
+  "authKey": "98fc23b7b08295e4fa78099528c79a1d7c98a180c412487335434750cde03557",
+  "salt": "ae0fe39786a218cc2f0c525e6e8f53ec",
+  "sas": "207259",
+  "masterKey": "87998fe487c41c0b0fa0c5b617bb5b1d88adda3dbf64ff2fc16f05b73c5b3cb5",
+  "chunkPlain": "WiFi Share \u2014 bloque de prueba 0123456789",
+  "fileKey": "4006df9858ed0ad936e456e5a29fdff0aefc7a0cec1f6318c441ca8eb704bcd0",
+  "privA_pkcs8": "MEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCo8OkWyzwGEMXLb2UevnKFr/4zzx98DS+BjvffOKpkVQ==",
+  "pubA": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQw0b3MbtMlQjLQt2rWxwskaPY3GmZSFQd9QPcQEIiUY+V1HWSS9NLcoGlOdxg8aS99vT0ZembJ20cx0Wb75DRw==",
+  "deviceIdA": "6fc784ad187ab8a303f4a36fdda998a8",
+  "pubB": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEjU+VNTY5wf5M8eyN0G8yjLn0jdxuRZLeNvzQJ062aL1bhpeHvwiNOHaejtvh7iR3M0Kk3eTnYu7fhnMO+h51FA==",
+  "deviceIdB": "c4b646cfadbcb6908062a6c0acfee178",
+  "privB_pkcs8": "MEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCDEIiuX30+4RmvJQP2K99ypftVumq+q5wisBrPGQgfzsw==",
+  "_comment": "Vectores WSP/1 generados por la implementación Java; la implementación .NET debe reproducirlos.",
+  "nonceA": "df00f0e4b775ffe4551f05949fb42591",
+  "nonceB": "81159916953896fe69cab7aac8429117",
+  "chunkSealed7": "29e1f5ea4fea3a47eac303ec02b10b293ccfd7062f43010b0d7ffb7653e4d8b8e17027eb58d28fbda8990d97ecf261a717fb02311b1e6767464c",
+  "z": "edb232d0c6f4f32eb884a6e83959eb2fc21c6390b31ff99dce64c55b73cd885c",
+  "fingerprintA": "6FC7-84AD-187A-B8A3",
+  "streamToken": "Pbis8UfNUTuoBCIVz_u5bYfk4hLwfzTC2D2aZfe2H70",
+  "requestSignature": "p38DI5wwIgm8DqBpecN4+R+3ie+22AuNLlxuIeVs5aM=",
+  "passwordProof": "pQCbC5ekFpufRGl+p06L8qFZyvur8XXN0Zg0B8HCn6M="
+}

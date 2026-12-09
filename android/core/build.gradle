@@ -1,0 +1,16 @@
+// Motor compartido WSP/1 en Java puro (sin dependencias de Android).
+// La app Android compila estas mismas fuentes; aquí se prueban en la JVM.
+plugins { id 'java-library' }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs << '-Xlint:-options' }
+
+dependencies {
+    // org.json viene incluido en Android; en la JVM se usa la implementación de referencia.
+    api 'org.json:json:20240303'
+    testImplementation 'junit:junit:4.13.2'
+}
+test { testLogging { events "passed", "failed"; exceptionFormat "full" } }

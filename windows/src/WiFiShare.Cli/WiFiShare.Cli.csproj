@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Nodo WiFi Share sin interfaz: pruebas de interoperabilidad y uso por línea de comandos. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>wifishare-cli</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\WiFiShare.Core\WiFiShare.Core.csproj" /></ItemGroup>
+</Project>

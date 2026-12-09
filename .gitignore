@@ -1,0 +1,18 @@
+# Gradle / Android
+android/.gradle/
+android/**/build/
+android/local.properties
+android/.idea/
+*.iml
+# .NET
+windows/**/bin/
+windows/**/obj/
+windows/.vs/
+*.user
+# Distribución (se genera con los scripts de build)
+dist/*.apk
+dist/*.exe
+dist/*.zip
+# Firmas
+*.jks
+*.keystore
